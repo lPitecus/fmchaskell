@@ -1,6 +1,9 @@
 module FMCBabyNat where
 
 -- Do not alter this import!
+-- Show: Mostra os valores na tela
+-- Eq: Permite comparar valores
+-- undefined: Usado para marcar partes do código que ainda não foram implementadas
 import Prelude ( Show(..) , Eq(..) , undefined )
 
 -- Define evenerything that is undefined,
@@ -8,6 +11,7 @@ import Prelude ( Show(..) , Eq(..) , undefined )
 -- (Hint: recursion is your friend!)
 
 -- define a new data type called Nat by listing all forms
+-- Aqui o S é um construtor de Nats, pois ele foi definido após o |
 data Nat = O | S Nat
   deriving (Eq, Show)
 
@@ -34,11 +38,17 @@ infixl 6 +
 
 -- Output: O means False, S O means True
 isZero :: Nat -> Nat
-isZero = undefined
+isZero O = S O
+isZero (S _) = O
+-- Pode ser definicdo dessa maneira: isZero (S x) = O.
+-- Porém, como não vamos usar o x em nenhum outro lugar,
+-- podemos usar o _ para indicar que não vamos usar esse valor,
+-- apenas usamos ele para fazer fazer o casamento de padrões.
 
 -- pred is the predecessor but we define zero's to be zero
 pred :: Nat -> Nat
-pred = undefined
+pred O = O
+pred (S n) = n
 
 -- Output: O means False, S O means True
 even :: Nat -> Nat
